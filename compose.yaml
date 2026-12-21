@@ -1,0 +1,24 @@
+services:
+
+  mysql-schedule:
+    image: ${MYSQL_IMAGE:-mysql:8.4.13}
+    container_name: mysql-schedule
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_SCHEDULE_ROOT_PASSWORD:?Defina MYSQL_SCHEDULE_ROOT_PASSWORD no .env}
+      MYSQL_DATABASE: schedule_db
+      MYSQL_USER: schedule_user
+      MYSQL_PASSWORD: ${MYSQL_SCHEDULE_PASSWORD:?Defina MYSQL_SCHEDULE_PASSWORD no .env}
+    ports:
+      - "${MYSQL_SCHEDULE_PORT:-3308}:3306"
+    volumes:
+      - mysql_schedule_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql_schedule_data:
