@@ -1,18 +1,23 @@
 package com.gestaoescalas.schedule.repository;
 
+import com.gestaoescalas.schedule.config.TestContainersConfiguration;
 import com.gestaoescalas.schedule.entity.Shift;
 import com.gestaoescalas.schedule.enums.ShiftStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.context.annotation.Import;
 
 import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
-@ActiveProfiles("test")
+@Import(TestContainersConfiguration.class)
+@AutoConfigureTestDatabase(
+        replace = AutoConfigureTestDatabase.Replace.NONE
+)
 public class ShiftRepositoryTest {
 
     @Autowired
