@@ -2,6 +2,10 @@ spring:
   application:
     name: schedule-service
 
+  output:
+    ansi:
+      enabled: always
+
   profiles:
     default: dev
 
@@ -22,11 +26,13 @@ app:
   services:
     auth:
       base-url: ${AUTH_SERVICE_URL:http://localhost:8081}
+      client-id: ${SCHEDULE_SERVICE_CLIENT_ID}
+      client-secret: ${SCHEDULE_SERVICE_CLIENT_SECRET}
 
 logging:
   level:
     root: INFO
-    com.gestaoescalas.schedule: INFO
+    com.gestaoescalas.schedule: DEBUG
 
 management:
   endpoints:
