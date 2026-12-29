@@ -28,6 +28,9 @@ app:
       base-url: ${AUTH_SERVICE_URL:http://localhost:8081}
       client-id: ${SCHEDULE_SERVICE_CLIENT_ID}
       client-secret: ${SCHEDULE_SERVICE_CLIENT_SECRET}
+  jwt:
+    public-key-path: ${JWT_PUBLIC_KEY_PATH}
+    issuer: auth
 
 logging:
   level:
