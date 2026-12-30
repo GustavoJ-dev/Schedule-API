@@ -26,5 +26,5 @@ logging:
   level:
     root: INFO
     com.gestaoescalas.schedule: INFO
-    com.hibernate.SQL: OFF
-    com.hibernate.orm.jdbc.bind: OFF
+    org.hibernate.SQL: OFF
+    org.hibernate.orm.jdbc.bind: OFF
